@@ -1,10 +1,4 @@
 -- ============================================
--- CA1: SEED DATA FOR REVIEW AND COMMENT
--- Run after review_comment_tables.sql
--- Every review is on a product from that member's COMPLETED order.
--- ============================================
-
--- ============================================
 -- SEED: review
 -- ============================================
 INSERT INTO public.review (id, member_id, product_id, rating, review_text, created_at, updated_at) VALUES
@@ -20,7 +14,6 @@ SELECT setval('public.review_id_seq', 7, true);
 
 -- ============================================
 -- SEED: comment
--- parent_comment_id NULL = top-level comment
 -- ============================================
 INSERT INTO public.comment (id, review_id, member_id, parent_comment_id, comment_text, is_deleted, created_at) VALUES
 (1, 1, 3, NULL, 'How many hours does it stay cold for you?',        FALSE, '2025-01-11 10:00:00'),

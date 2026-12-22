@@ -1,6 +1,5 @@
 -- ============================================
--- CA1: REVIEW AND COMMENT TABLES
--- Run after CreateDbTable.sql and SeedData.sql
+-- REVIEW AND COMMENT TABLES
 -- ============================================
 
 DROP TABLE IF EXISTS public.comment CASCADE;
@@ -8,8 +7,6 @@ DROP TABLE IF EXISTS public.review CASCADE;
 
 -- ============================================
 -- review
--- A member reviews a product they bought in a COMPLETED order.
--- One review per member per product (they update it instead of adding another).
 -- ============================================
 CREATE TABLE public.review (
     id SERIAL PRIMARY KEY,
@@ -27,9 +24,7 @@ CREATE TABLE public.review (
 
 -- ============================================
 -- comment
--- Belongs to one review. parent_comment_id is NULL for a top-level
--- comment, otherwise it points to the comment being replied to.
--- is_deleted keeps a deleted comment in place when it still has replies.
+-- parent_comment_id is NULL for a top-level comment
 -- ============================================
 CREATE TABLE public.comment (
     id SERIAL PRIMARY KEY,
