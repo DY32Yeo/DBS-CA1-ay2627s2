@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Write a Review – HydroMax Shop</title>
   <link rel="stylesheet" href="/product/retrieve/style.css"/>
+  <link rel="stylesheet" href="/review/style.css"/>
 </head>
 <body>
 
@@ -26,7 +27,7 @@
   <!-- Page Header -->
   <div class="page-header">
     <div class="page-header-inner">
-      <h1>Write a Review</h1>
+      <h1 id="pageTitle">Write a Review</h1>
       <p>Share your thoughts on a product you have bought</p>
     </div>
   </div>
@@ -34,8 +35,20 @@
   <main class="main-content">
     <div id="message" class="message hidden"></div>
 
-    <form id="reviewForm">
-      <!-- form fields to be added -->
+    <form id="reviewForm" class="review-form">
+      <div class="form-group">
+        <label for="productId">Product Id</label>
+        <input type="number" id="productId"/>
+      </div>
+      <div class="form-group">
+        <label for="rating">Rating (1 to 5)</label>
+        <input type="number" id="rating"/>
+      </div>
+      <div class="form-group">
+        <label for="reviewText">Review Text</label>
+        <textarea id="reviewText" placeholder="What did you like or dislike?"></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Create</button>
     </form>
   </main>
 
