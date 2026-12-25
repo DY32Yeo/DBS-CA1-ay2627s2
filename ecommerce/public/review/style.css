@@ -53,3 +53,32 @@
 .btn-submit:hover { opacity: 0.9; }
 
 .message.success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+
+.review-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.review-card h3 { margin-bottom: 12px; text-decoration: underline; }
+.review-card p { margin-bottom: 8px; font-size: 0.95rem; }
+
+.review-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.stars { color: #f5a623; letter-spacing: 2px; }
+
+.review-actions { display: flex; gap: 8px; margin-top: 14px; }
+
+.btn-delete {
+  padding: 10px 24px;
+  background: #c0392b;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-delete:hover { opacity: 0.9; }
