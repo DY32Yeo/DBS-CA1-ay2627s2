@@ -38,12 +38,11 @@ BEGIN
     END IF;
 
     -- must have bought it in a completed order
-    IF NOT EXISTS (
-        SELECT so.id
+    IF p_product_id NOT IN (
+        SELECT soi.product_id
         FROM sale_order so
         JOIN sale_order_item soi ON soi.sale_order_id = so.id
         WHERE so.member_id = p_member_id
-          AND soi.product_id = p_product_id
           AND so.status = 'COMPLETED'
     ) THEN
         RAISE EXCEPTION 'You can only review products from your completed orders.';

@@ -118,6 +118,7 @@ DECLARE
     v_is_deleted BOOLEAN;
     v_parent_id INT;
     v_next_parent_id INT;
+    v_reply_count INT;
 BEGIN
     SELECT member_id, is_deleted, parent_comment_id
     INTO v_owner_id, v_is_deleted, v_parent_id
@@ -132,7 +133,8 @@ BEGIN
         RAISE EXCEPTION 'You can only delete your own comments.';
     END IF;
 
-    IF EXISTS (SELECT id FROM comment WHERE parent_comment_id = p_comment_id) THEN
+    SELECT COUNT(*) INTO v_reply_count FROM comment WHERE parent_comment_id = p_comment_id;
+    IF v_reply_count > 0 THEN
         UPDATE comment SET is_deleted = TRUE WHERE id = p_comment_id;
     ELSE
         DELETE FROM comment WHERE id = p_comment_id;
@@ -147,7 +149,9 @@ BEGIN
             WHERE id = v_parent_id;
 
             EXIT WHEN NOT v_is_deleted;
-            EXIT WHEN EXISTS (SELECT id FROM comment WHERE parent_comment_id = v_parent_id);
+
+            SELECT COUNT(*) INTO v_reply_count FROM comment WHERE parent_comment_id = v_parent_id;
+            EXIT WHEN v_reply_count > 0;
 
             DELETE FROM comment WHERE id = v_parent_id;
             v_parent_id := v_next_parent_id;
