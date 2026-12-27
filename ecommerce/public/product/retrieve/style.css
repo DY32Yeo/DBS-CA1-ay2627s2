@@ -319,3 +319,94 @@ body {
 
 .no-results-icon { font-size: 3rem; margin-bottom: 12px; }
 .no-results h3 { font-size: 1.1rem; margin-bottom: 6px; color: #555; }
+
+/* Single Product */
+.btn-view {
+  padding: 9px;
+  margin-bottom: 8px;
+  border: 1.5px solid #1b6ca8;
+  border-radius: 8px;
+  color: #1b6ca8;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn-view:hover { background: #f0f7ff; }
+
+.product-detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  padding: 24px;
+}
+
+.product-detail > div:last-child { flex: 1; min-width: 240px; }
+.product-detail h2 { font-size: 1.4rem; margin-bottom: 8px; }
+.product-detail p { font-size: 0.92rem; line-height: 1.5; margin-bottom: 8px; }
+
+.product-detail-image {
+  width: 160px;
+  height: 160px;
+  background: linear-gradient(135deg, #e8f4fd, #d1ecf1);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+}
+
+.section-title { font-size: 1.25rem; margin: 28px 0 14px; }
+.back-link { color: #1b6ca8; font-size: 0.9rem; }
+
+/* Comments */
+.comments {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.comment { margin-top: 12px; }
+.comment .comment-head { font-size: 0.8rem; color: #666; margin-bottom: 4px; }
+.comment .comment-text { font-size: 0.9rem; margin-bottom: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.comment .comment-deleted { font-size: 0.9rem; color: #767676; font-style: italic; }
+
+.replies {
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 2px solid #e3eaf2;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: #1b6ca8;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 4px 8px 4px 0;
+  cursor: pointer;
+}
+
+.btn-link:hover { text-decoration: underline; }
+.btn-link-delete { color: #c0392b; }
+
+.comment-form { margin: 10px 0; }
+
+.comment-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  resize: vertical;
+}
+
+.comment-form textarea:focus { outline: none; border-color: #1b6ca8; }
