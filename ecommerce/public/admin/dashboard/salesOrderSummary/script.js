@@ -169,15 +169,30 @@ function resetFilters() {
   document.getElementById("message").className = "message hidden";
 }
 
-// =============================================================
-// TODO: Implement this function to export the table as CSV
-// This function should:
-// 1. Read the table rows from the HTML table
-// 2. Convert the rows to CSV format
-// 3. Trigger a file download
-// =============================================================
+// saves the table on the page as a csv file
 function exportCSV() {
-// Optional: Students to implement this function 
+  const msgEl = document.getElementById("message");
+  if (document.querySelector("#summaryTableBody .table-placeholder")) {
+    showMessage(msgEl, "No data to export.", "error");
+    return;
+  }
+
+  const rows = document.querySelectorAll("#summaryTable tr");
+  const csv = Array.from(rows).map((row) =>
+    Array.from(row.children).map((cell) => csvValue(cell.textContent)).join(",")
+  ).join("\n");
+
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  link.download = "sales_order_summary.csv";
+  link.click();
+  URL.revokeObjectURL(link.href);
+  msgEl.className = "message hidden";
+}
+
+// quotes keep a value with a comma in one column
+function csvValue(text) {
+  return `"${text.replace(/"/g, '""')}"`;
 }
 
 function showMessage(el, msg, type) {
