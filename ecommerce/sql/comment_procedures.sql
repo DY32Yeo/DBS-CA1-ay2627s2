@@ -26,7 +26,7 @@ BEGIN
         RAISE EXCEPTION 'Review not found.';
     END IF;
 
-    IF p_comment_text IS NULL OR TRIM(p_comment_text) = '' THEN
+    IF p_comment_text IS NULL OR TRIM(E' \n\r\t' FROM p_comment_text) = '' THEN
         RAISE EXCEPTION 'Comment cannot be empty.';
     END IF;
 
@@ -129,7 +129,7 @@ BEGIN
     END IF;
 
     -- only the owner can delete
-    IF v_owner_id <> p_member_id THEN
+    IF p_member_id IS NULL OR v_owner_id <> p_member_id THEN
         RAISE EXCEPTION 'You can only delete your own comments.';
     END IF;
 

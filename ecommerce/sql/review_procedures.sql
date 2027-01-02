@@ -29,7 +29,7 @@ BEGIN
         RAISE EXCEPTION 'Rating must be between 1 and 5.';
     END IF;
 
-    IF p_review_text IS NULL OR TRIM(p_review_text) = '' THEN
+    IF p_review_text IS NULL OR TRIM(E' \n\r\t' FROM p_review_text) = '' THEN
         RAISE EXCEPTION 'Review text cannot be empty.';
     END IF;
 
@@ -82,7 +82,7 @@ BEGIN
     END IF;
 
     -- only the owner can update
-    IF v_owner_id <> p_member_id THEN
+    IF p_member_id IS NULL OR v_owner_id <> p_member_id THEN
         RAISE EXCEPTION 'You can only update your own reviews.';
     END IF;
 
@@ -90,7 +90,7 @@ BEGIN
         RAISE EXCEPTION 'Rating must be between 1 and 5.';
     END IF;
 
-    IF p_review_text IS NULL OR TRIM(p_review_text) = '' THEN
+    IF p_review_text IS NULL OR TRIM(E' \n\r\t' FROM p_review_text) = '' THEN
         RAISE EXCEPTION 'Review text cannot be empty.';
     END IF;
 
@@ -125,7 +125,7 @@ BEGIN
     END IF;
 
     -- only the owner can delete
-    IF v_owner_id <> p_member_id THEN
+    IF p_member_id IS NULL OR v_owner_id <> p_member_id THEN
         RAISE EXCEPTION 'You can only delete your own reviews.';
     END IF;
 
